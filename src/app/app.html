@@ -1,0 +1,119 @@
+<canvas #stage aria-hidden="true"></canvas>
+
+<nav class="trace" aria-label="Page sections">
+  @for (hop of hops; track hop.id; let i = $index) {
+  <a [href]="'#' + hop.id" (click)="go(hop.id, $event)" [class.done]="i <= active()" [class.now]="i === active()">
+    <i></i><span>{{ hop.label }}</span>
+  </a>
+  }
+</nav>
+
+<main>
+  <section id="top" class="hero">
+    <div class="copy reveal">
+      <p class="route">GET /amna-ammar</p>
+      <h1>{{ profile.name }}</h1>
+      <p class="title">{{ profile.title }}<br><em>{{ profile.stack }}</em></p>
+      <p>One request, full stack. Scroll to follow it from the browser to the cloud.</p>
+      <p class="actions">
+        <a class="btn" href="#projects" (click)="go('projects', $event)">See my work</a>
+        <a class="btn ghost" [href]="profile.cv" download>Download CV</a>
+      </p>
+    </div>
+    @if (noWebgl()) { <img class="fallback" src="amna.webp" alt="Amna Ammar holding a laptop"> }
+  </section>
+
+  <section id="about">
+    <div class="copy card reveal">
+      <p class="route">OPTIONS /about</p>
+      <h2>I build enterprise web apps end to end</h2>
+      <p>Full stack engineer with 6+ years of experience, mainly in .NET and Angular, working on insurance and
+        claims-management platforms: implementation, integration, testing, deployment and production support.</p>
+      <dl class="stats">
+        <div>
+          <dt>6+</dt>
+          <dd>years of experience</dd>
+        </div>
+        <div>
+          <dt>8</dt>
+          <dd>person Agile team</dd>
+        </div>
+        <div>
+          <dt>100s</dt>
+          <dd>of platform users</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  @for (layer of layers; track layer.id) {
+  <section [id]="layer.id">
+    <div class="copy card reveal">
+      <p class="route">{{ layer.route }}</p>
+      <h2>{{ layer.heading }}</h2>
+      <p>{{ layer.text }}</p>
+      <ul class="tags">@for (tag of layer.tags; track tag) { <li>{{ tag }}</li> }</ul>
+    </div>
+  </section>
+  }
+
+  <section id="experience">
+    <div class="copy wide card reveal">
+      <p class="route">git log --career</p>
+      <h2>Experience</h2>
+      <ol class="log">
+        @for (job of jobs; track job.when) {
+        <li><time>{{ job.when }}</time>
+          <h3>{{ job.role }}</h3>
+          <p class="org">{{ job.org }}</p>
+          <p>{{ job.what }}</p>
+        </li>
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="copy wide reveal">
+      <p class="route">GET /projects → 4 results</p>
+      <h2>Selected projects</h2>
+      <div class="grid">
+        @for (p of projects; track p.name) {
+        <article class="card tilt">
+          <h3>{{ p.name }}</h3>
+          <p>{{ p.what }}</p><small>{{ p.stack }}</small>
+        </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="copy wide card reveal">
+      <p class="route">GET /education</p>
+      <h2>Education and certifications</h2>
+      @for (e of education; track e.what) {
+      <p class="row"><time>{{ e.when }}</time><span>{{ e.what }}<br><small>{{ e.where }}</small></span></p>
+      }
+      @for (c of certs; track c.what) {
+      <p class="row cert"><time>{{ c.when }}</time><span>{{ c.what }}<br><small>{{ c.where }}</small></span></p>
+      }
+      <p class="langs">Arabic (native) · English (professional) · French (professional)</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="copy reveal">
+      <p class="route ok">HTTP/1.1 200 OK</p>
+      <h2 class="big">Let’s build the next one.</h2>
+      <p>Based in {{ profile.place }}.</p>
+      <p class="actions">
+        <a class="btn" [href]="'mailto:' + profile.email">Email me</a>
+        <a class="btn ghost" [href]="profile.linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" [href]="profile.cv" download>Download CV</a>
+      </p>
+      <p class="mail">{{ profile.email }}</p>
+    </div>
+    @if (noWebgl()) { <img class="fallback" src="amna.webp" alt="Amna Ammar holding a laptop"> }
+  </section>
+</main>
